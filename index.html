@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="휴대폰 파일을 GitHub 비공개 저장소에 백업하고 복구하는 개인용 백업함">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>포켓 백업</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1420;--panel:#151f2e;--panel2:#1b293a;--line:#2b3a4d;--text:#edf3fa;--muted:#9cabbc;--accent:#89b4ff;--good:#68d6ad;--warn:#f2c879;--bad:#ff8989;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a29 0,#0d1420 340px);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}a{color:var(--accent)}.app{width:min(760px,100%);margin:auto;padding:16px 15px calc(34px + env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;padding:7px 2px 20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.4px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8dbbff,#6787dc);display:grid;place-items:center;color:#101827;font-size:23px}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:999px}.hero{padding:23px 21px;border-radius:24px;background:linear-gradient(135deg,#263c58,#1a2b41 64%,#202943);border:1px solid #344963;box-shadow:0 15px 40px #0003;margin-bottom:15px}.eyebrow{font-size:11px;color:#bfd5f5;letter-spacing:1.4px;font-weight:800}.hero h1{font-size:26px;line-height:1.25;margin:8px 0}.hero p{margin:0;color:#c2d0e0;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:14px 15px}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:23px;font-weight:800;margin-top:3px}.card{padding:17px;margin-bottom:13px}.card h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted);margin:-5px 0 13px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:#bfccda;font-weight:650}.field input{width:100%;background:#0d1623;border:1px solid #34445a;color:var(--text);border-radius:12px;padding:12px 13px;min-width:0;outline:none}.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #89b4ff22}.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:750;background:#2a3b51;color:var(--text)}.btn.primary{background:var(--accent);color:#0d1726}.btn.secondary{background:#26374b;border:1px solid #41546c}.btn.danger{background:#492c35;color:#ffc3c3;border:1px solid #75414c}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.full{width:100%}.btn.small{padding:8px 11px;font-size:12px}.status{display:flex;align-items:flex-start;gap:9px;background:#101a27;border:1px solid var(--line);padding:11px 12px;border-radius:12px;font-size:12px;color:var(--muted);margin-top:11px}.dot{width:8px;height:8px;border-radius:50%;background:#75869a;flex:none;margin-top:5px}.dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{display:flex;gap:11px;align-items:center;text-align:left;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;color:var(--text)}.action .ico{font-size:22px}.action b{display:block;font-size:13px}.action small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.filepick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filepick label{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 9px;background:#223349;border:1px dashed #526b88;border-radius:13px;font-size:13px;font-weight:700;text-align:center;cursor:pointer}.filepick input{display:none}.count{font-size:12px;color:var(--muted);margin:12px 0 7px}.filelist{display:grid;gap:7px;max-height:260px;overflow:auto}.file{display:flex;align-items:center;gap:9px;background:#101a27;border:1px solid #26374a;padding:9px 10px;border-radius:11px;min-width:0}.file .fname{min-width:0;flex:1;overflow-wrap:anywhere;font-size:12px}.file .fsize{font-size:10px;color:var(--muted);white-space:nowrap}.file input{accent-color:var(--accent);width:17px;height:17px;flex:none}.checks{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:11px 0}.checks input{accent-color:var(--accent);width:17px;height:17px}.progress{height:8px;background:#0c1420;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#70d4b0,#89b4ff);transition:width .2s}.progress-label{font-size:11px;color:var(--muted)}.snapshot{padding:12px;background:#101a27;border:1px solid #2b3a4d;border-radius:13px;margin:8px 0}.snaphead{display:flex;justify-content:space-between;gap:9px;align-items:center}.snaphead b{font-size:13px}.snapshot small{color:var(--muted);font-size:11px}.snapmeta{display:flex;gap:8px;flex-wrap:wrap;margin:5px 0 10px}.tag{font-size:10px;padding:3px 7px;background:#26364b;color:#c2d6f0;border-radius:999px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:19px 8px}.note{font-size:11px;color:var(--muted);line-height:1.6}.warnbox{border:1px solid #665234;background:#30291c;color:#f4d7a0;padding:11px 12px;border-radius:12px;font-size:12px;margin:10px 0}.successbox{border:1px solid #285c4c;background:#142a27;color:#a6ebd1;padding:11px 12px;border-radius:12px;font-size:12px;margin:10px 0}.hidden{display:none!important}.foot{text-align:center;color:#6f8094;font-size:10px;padding:12px 8px}.divider{height:1px;background:var(--line);margin:13px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100% - 30px);background:#eaf2ff;color:#142033;border-radius:13px;padding:11px 16px;font-size:12px;font-weight:700;box-shadow:0 8px 30px #0005;z-index:10}.mutedlink{font-size:12px;color:var(--accent);text-decoration:none}@media(min-width:600px){.app{padding-top:25px}.hero h1{font-size:30px}.actions{grid-template-columns:repeat(4,1fr)}.action{display:block}.action .ico{display:block;margin-bottom:8px;font-size:25px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand"><div class="logo">▣</div><span>포켓 백업</span></div><span class="pill">개인용 · 모바일 우선</span></header>
+  <section class="hero"><div class="eyebrow">YOUR PRIVATE BACKUP SPACE</div><h1>소중한 파일을<br>한곳에 안전하게.</h1><p>휴대폰 파일을 GitHub 비공개 저장소에 보관하고 필요할 때 다시 가져오세요.</p></section>
+  <section class="stats"><div class="stat"><div class="k">선택한 파일</div><div class="v" id="selectedCount">0</div></div><div class="stat"><div class="k">저장된 백업</div><div class="v" id="backupCount">-</div></div></section>
+
+  <section class="card" id="connectCard"><h2>① GitHub 보관함 연결</h2><p class="sub">백업 파일을 보관할 비공개 저장소를 연결해.</p>
+    <div class="field"><label for="owner">GitHub 사용자 이름</label><input id="owner" autocomplete="username" placeholder="예: my-github-id"></div>
+    <div class="field"><label for="repo">비공개 저장소 이름</label><input id="repo" placeholder="예: my-private-backups"></div>
+    <div class="field"><label for="branch">브랜치</label><input id="branch" value="main" placeholder="main"></div>
+    <div class="field"><label for="token">Fine-grained 토큰</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></div>
+    <button class="btn primary full" id="connectBtn">저장소 연결 확인</button>
+    <div class="status"><span class="dot" id="connectionDot"></span><span id="connectionText">아직 연결되지 않았어. 토큰은 브라우저에 저장하지 않고 현재 열린 화면에서만 사용해.</span></div>
+    <p class="note">토큰 권한은 선택한 저장소에 한정하고 <b>Contents: Read and write</b>만 부여해. 토큰을 다른 사람에게 보내거나 공개 화면에 붙여넣지 마.</p>
+    <a class="mutedlink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub에서 세분화 토큰 만들기 ↗</a>
+  </section>
+
+  <section class="card"><h2>② 휴대폰에서 파일 가져오기</h2><p class="sub">폴더 선택이 지원되지 않는 브라우저에서는 파일 여러 개를 선택해 줘.</p>
+    <div class="filepick">
+      <label>＋ 파일 여러 개 선택<input id="fileInput" type="file" multiple></label>
+      <label>▤ 폴더 선택<input id="folderInput" type="file" webkitdirectory multiple></label>
+    </div>
+    <div class="count" id="fileCount">선택한 파일이 없어.</div>
+    <div class="filelist" id="fileList"><div class="empty">파일을 선택하면 여기에 표시돼.</div></div>
+    <div class="row" style="margin-top:10px"><button class="btn secondary" id="clearFilesBtn">선택 해제</button><button class="btn secondary" id="sortFilesBtn">이름순 정렬</button></div>
+    <p class="note">휴대폰의 모든 앱 내부 데이터를 자동으로 읽지는 못해. 마리나라 캐릭터 카드·로어북·채팅 기록은 해당 서비스에서 내보낸 파일을 여기서 선택해 줘.</p>
+  </section>
+
+  <section class="card"><h2>③ 백업 실행</h2><div class="actions">
+      <button class="action" id="fullBackupBtn"><span class="ico">☁️</span><b>전체 백업</b><small>현재 선택한 파일 모두</small></button>
+      <button class="action" id="selectedBackupBtn"><span class="ico">☑️</span><b>선택 백업</b><small>체크한 파일만 저장</small></button>
+      <button class="action" id="syncBtn"><span class="ico">🔄</span><b>변경 동기화</b><small>이전 업로드와 비교</small></button>
+      <button class="action" id="refreshBtn"><span class="ico">📚</span><b>백업 새로고침</b><small>GitHub 목록 다시 읽기</small></button>
+    </div>
+    <div class="progress hidden" id="progress"><i id="progressBar"></i></div><div class="progress-label" id="progressLabel"></div>
+    <div id="operationStatus" class="status hidden"><span class="dot" id="operationDot"></span><span id="operationText"></span></div>
+    <div class="warnbox">자동 동기화 안내: 브라우저 보안 때문에 앱을 닫은 동안 휴대폰 폴더를 계속 감시할 수는 없어. 동기화할 때 파일을 다시 선택하면 이전 파일과 비교해 새 파일·변경 파일만 올려.</div>
+  </section>
+
+  <section class="card"><h2>④ 저장된 백업과 복구</h2><p class="sub">백업 항목을 펼쳐 파일을 골라 휴대폰으로 내려받을 수 있어.</p><div id="snapshots"><div class="empty">GitHub 저장소를 연결한 뒤 새로고침해 줘.</div></div></section>
+  <section class="card"><h2>안전 및 사용 안내</h2><ul class="note" style="padding-left:18px;margin:0"><li>이 앱은 파일을 GitHub에 직접 전송해. 별도 서버나 분석 서비스는 사용하지 않아.</li><li>GitHub 토큰은 화면을 새로고침하면 사라져. 다음 접속 때 다시 입력해야 해.</li><li>백업은 비공개 저장소에 저장되지만, 파일을 업로드하면 GitHub 계정의 저장공간과 사용 조건이 적용돼.</li><li>한 파일은 20MB 이하를 권장해. 큰 영상·압축 파일은 업로드가 느리거나 실패할 수 있어.</li><li>복구는 파일 다운로드 방식이야. 마리나라에 자동으로 다시 주입하는 기능은 아직 아니야.</li></ul></section>
+  <footer class="foot">포켓 백업 · 정적 웹앱 · GitHub REST API</footer>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const MAX_FILE = 20 * 1024 * 1024;
+  const INDEX_PATH = '_pocket-backup/index.json';
+  let token = '';
+  let selectedFiles = [];
+  let snapshots = [];
+  let busy = false;
+  let toastTimer;
+  const enc = (s) => s.split('/').map(encodeURIComponent).join('/');
+  const bytes = (n) => n < 1024 ? n + ' B' : n < 1048576 ? (n/1024).toFixed(1)+' KB' : (n/1048576).toFixed(2)+' MB';
+  const fmtDate = (v) => { try { return new Date(v).toLocaleString('ko-KR'); } catch { return v; } };
+  const safeName = (s) => s.replace(/[\\\\]/g,'/').split('/').filter(p => p && p !== '.' && p !== '..').map(p => p.replace(/[<>:"|?*\u0000-\u001f]/g,'_')).join('/');
+  const repoInfo = () => ({ owner:$('owner').value.trim(), repo:$('repo').value.trim(), branch:$('branch').value.trim() || 'main' });
+  const api = (path) => `https://api.github.com/repos/${encodeURIComponent(repoInfo().owner)}/${encodeURIComponent(repoInfo().repo)}/${path}`;
+  const headers = () => ({'Authorization':`Bearer ${token}`,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'});
+  function showToast(message){ const t=$('toast'); t.textContent=message; t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.add('hidden'),3300); }
+  function setConnection(ok,msg,type='good'){ $('connectionDot').className='dot '+(ok?'good':type); $('connectionText').textContent=msg; }
+  function setOperation(msg,type='good'){ $('operationStatus').classList.remove('hidden'); $('operationDot').className='dot '+type; $('operationText').textContent=msg; }
+  function progress(done,total,label){ $('progress').classList.remove('hidden'); $('progressBar').style.width=total?`${Math.min(100,done/total*100)}%`:'0%'; $('progressLabel').textContent=label || `${done}/${total}`; }
+  function endProgress(){ $('progress').classList.add('hidden'); $('progressLabel').textContent=''; }
+  function setBusy(v){busy=v; ['connectBtn','fullBackupBtn','selectedBackupBtn','syncBtn','refreshBtn'].forEach(id=>$(id).disabled=v);}
+  function filePath(file){ return safeName(file.webkitRelativePath || file.name); }
+  function renderFiles(){
+    $('selectedCount').textContent=selectedFiles.length;
+    $('fileCount').textContent=selectedFiles.length?`${selectedFiles.length}개 파일 · ${bytes(selectedFiles.reduce((a,f)=>a+f.size,0))}`:'선택한 파일이 없어.';
+    const list=$('fileList'); list.innerHTML='';
+    if(!selectedFiles.length){list.innerHTML='<div class="empty">파일을 선택하면 여기에 표시돼.</div>';return;}
+    selectedFiles.forEach((f,i)=>{const row=document.createElement('label');row.className='file';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.dataset.index=i;cb.setAttribute('aria-label',`${f.name} 선택`);const name=document.createElement('span');name.className='fname';name.textContent=filePath(f);const size=document.createElement('span');size.className='fsize';size.textContent=bytes(f.size);row.append(cb,name,size);list.append(row);});
+  }
+  function getCheckedFiles(){return [...$('fileList').querySelectorAll('input[type=checkbox]:checked')].map(el=>selectedFiles[Number(el.dataset.index)]).filter(Boolean);}
+  function addFiles(list){const incoming=[...list];const map=new Map(selectedFiles.map(f=>[filePath(f)+'|'+f.size+'|'+f.lastModified,f]));incoming.forEach(f=>map.set(filePath(f)+'|'+f.size+'|'+f.lastModified,f));selectedFiles=[...map.values()];renderFiles();showToast(`${incoming.length}개 파일을 목록에 추가했어.`);}
+  function b64FromBytes(arr){let binary='';const chunk=0x8000;for(let i=0;i<arr.length;i+=chunk)binary+=String.fromCharCode(...arr.subarray(i,i+chunk));return btoa(binary);}
+  async function fileToB64(file){return b64FromBytes(new Uint8Array(await file.arrayBuffer()));}
+  function decodeB64ToBlob(content,mime='application/octet-stream'){const clean=content.replace(/\s/g,'');const bin=atob(clean);const parts=[];for(let i=0;i<bin.length;i+=8192){const slice=bin.slice(i,i+8192);const arr=new Uint8Array(slice.length);for(let j=0;j<slice.length;j++)arr[j]=slice.charCodeAt(j);parts.push(arr);}return new Blob(parts,{type:mime});}
+  async function sha256(file){const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+  async function request(path,options={}){const res=await fetch(api(path),{...options,headers:{...headers(),...(options.headers||{})}});let data=null;try{data=await res.json();}catch{}if(!res.ok){const message=data?.message||'GitHub 요청 오류';throw new Error(`${message} (HTTP ${res.status})`);}return data;}
+  async function requestRaw(path){const res=await fetch(api(path),{headers:{...headers(),'Accept':'application/vnd.github.raw'}});if(!res.ok){let message=`GitHub 요청 오류 (HTTP ${res.status})`;try{const data=await res.json();message=`${data?.message||message} (HTTP ${res.status})`;}catch{}throw new Error(message);}return res.blob();}
+  async function getFileInfo(path){try{return await request(`contents/${enc(path)}?ref=${encodeURIComponent(repoInfo().branch)}`);}catch(e){if(String(e.message).includes('HTTP 404'))return null;throw e;}}
+  async function putContent(path,contentBase64,message){const existing=await getFileInfo(path);const body={message,content:contentBase64,branch:repoInfo().branch};if(existing?.sha)body.sha=existing.sha;return request(`contents/${enc(path)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+  async function putJson(path,obj,message){const raw=unescape(encodeURIComponent(JSON.stringify(obj,null,2)));return putContent(path,btoa(raw),message);}
+  async function getJson(path){const data=await getFileInfo(path);if(!data)return null;const raw=decodeURIComponent(escape(atob(data.content.replace(/\n/g,''))));return JSON.parse(raw);}
+  function persistConfig(){const v=repoInfo();localStorage.setItem('pocketBackupConfig',JSON.stringify(v));}
+  function restoreConfig(){try{const v=JSON.parse(localStorage.getItem('pocketBackupConfig')||'{}');$('owner').value=v.owner||'';$('repo').value=v.repo||'';$('branch').value=v.branch||'main';}catch{}}
+  async function connect(){if(busy)return;const v=repoInfo();token=$('token').value.trim();if(!v.owner||!v.repo||!token){setConnection(false,'사용자 이름, 저장소 이름, 토큰을 모두 입력해 줘.','warn');return;}setBusy(true);try{const r=await request('');if(r.private!==true){setConnection(false,'이 저장소는 비공개가 아니야. 비공개 저장소를 선택해 줘.','warn');return;}persistConfig();$('token').value='';setConnection(true,`연결 성공: ${v.owner}/${v.repo} · 비공개 저장소`);await loadSnapshots();showToast('GitHub 보관함에 연결했어.');}catch(e){setConnection(false,`연결 실패: ${e.message}`,'bad');}finally{setBusy(false);}}
+  function makeId(){const d=new Date();return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');}
+  async function loadIndex(){const index=await getJson(INDEX_PATH);return index&&Array.isArray(index.snapshots)?index:{version:1,snapshots:[]};}
+  async function updateIndex(index){await putJson(INDEX_PATH,index,'Update Pocket Backup index');}
+  async function uploadFiles(files,kind){if(busy)return;if(!token){showToast('먼저 GitHub 저장소를 연결해 줘.');return;}if(!files.length){showToast('백업할 파일을 선택해 줘.');return;}const tooBig=files.filter(f=>f.size>MAX_FILE);if(tooBig.length){showToast(`20MB를 초과한 파일 ${tooBig.length}개는 이번 백업에서 제외해 줘.`);return;}const duplicate=new Set();const normalized=files.map(f=>({file:f,path:filePath(f)}));for(const it of normalized){if(!it.path||duplicate.has(it.path)){showToast('파일 경로가 비어 있거나 중복돼. 폴더 구조를 확인해 줘.');return;}duplicate.add(it.path);}
+    setBusy(true);const id=makeId();const base=`snapshots/${id}`;const entries=[];try{const old=await loadIndex();for(let i=0;i<normalized.length;i++){const {file,path}=normalized[i];progress(i,normalized.length,`업로드 중 ${i+1}/${normalized.length}: ${path}`);const b64=await fileToB64(file);await putContent(`${base}/${path}`,b64,`Backup ${id}: ${path}`);const hash=await sha256(file);entries.push({path,name:file.name,size:file.size,type:file.type||'application/octet-stream',sha256:hash});}const snapshot={id,createdAt:new Date().toISOString(),kind,count:entries.length,totalBytes:entries.reduce((a,x)=>a+x.size,0),files:entries};await putJson(`${base}/manifest.json`,snapshot,`Create backup manifest ${id}`);old.snapshots.unshift({id,createdAt:snapshot.createdAt,kind,count:snapshot.count,totalBytes:snapshot.totalBytes,manifest:`${base}/manifest.json`});await updateIndex(old);const hashKey=`pocketHashes:${repoInfo().owner}/${repoInfo().repo}`;const hashMap=JSON.parse(localStorage.getItem(hashKey)||'{}');entries.forEach(item=>hashMap[item.path]=item.sha256);localStorage.setItem(hashKey,JSON.stringify(hashMap));snapshots=old.snapshots;$('backupCount').textContent=snapshots.length;renderSnapshots();setOperation(`${kind==='sync'?'동기화':'백업'} 완료 · ${entries.length}개 파일 (${bytes(snapshot.totalBytes)})`,'good');showToast('백업을 저장했어.');}catch(e){setOperation(`작업 중 오류: ${e.message}. 일부 파일은 이미 저장됐을 수 있어. 백업 목록을 새로고침해 확인해 줘.`,'bad');}finally{endProgress();setBusy(false);}}
+  async function syncFiles(){if(!token){showToast('먼저 GitHub 저장소를 연결해 줘.');return;}if(!selectedFiles.length){showToast('동기화할 파일을 다시 선택해 줘.');return;}setBusy(true);try{const key=`pocketHashes:${repoInfo().owner}/${repoInfo().repo}`;const old=JSON.parse(localStorage.getItem(key)||'{}');const changed=[];let same=0;for(let i=0;i<selectedFiles.length;i++){const f=selectedFiles[i];progress(i,selectedFiles.length,`변경 확인 중 ${i+1}/${selectedFiles.length}`);const hash=await sha256(f);const p=filePath(f);if(old[p]===hash)same++;else changed.push({file:f,path:p,hash});}endProgress();if(!changed.length){setOperation(`변경사항 없음 · ${same}개 파일이 이전 동기화와 같아.`,'good');return;}const target=changed.map(x=>x.file);await uploadFiles(target,'sync');if(!$('operationDot').classList.contains('bad')){changed.forEach(x=>old[x.path]=x.hash);localStorage.setItem(key,JSON.stringify(old));setOperation(`${changed.length}개 변경 파일을 새 백업으로 저장했어. 변경하지 않은 ${same}개는 건너뛰었어.`,'good');}}catch(e){setOperation(`동기화 실패: ${e.message}`,'bad');}finally{endProgress();setBusy(false);}}
+  async function loadSnapshots(){if(!token)throw new Error('먼저 연결해 줘.');const index=await loadIndex();snapshots=index.snapshots;$('backupCount').textContent=snapshots.length;renderSnapshots();}
+  function renderSnapshots(){const root=$('snapshots');root.innerHTML='';if(!snapshots.length){root.innerHTML='<div class="empty">아직 저장된 백업이 없어.</div>';return;}snapshots.forEach((s,idx)=>{const box=document.createElement('div');box.className='snapshot';const head=document.createElement('div');head.className='snaphead';const title=document.createElement('b');title.textContent=fmtDate(s.createdAt);const toggle=document.createElement('button');toggle.className='btn small secondary';toggle.textContent='파일 보기';head.append(title,toggle);const meta=document.createElement('div');meta.className='snapmeta';[s.kind==='sync'?'동기화':'백업',`${s.count}개 파일`,bytes(s.totalBytes||0)].forEach(t=>{const tag=document.createElement('span');tag.className='tag';tag.textContent=t;meta.append(tag);});const content=document.createElement('div');content.className='hidden';const load=document.createElement('button');load.className='btn small secondary';load.textContent='파일 목록 불러오기';load.addEventListener('click',()=>loadManifest(s,content,load));content.append(load);toggle.addEventListener('click',()=>{content.classList.toggle('hidden');if(!content.dataset.loaded&&!content.classList.contains('hidden'))load.click();});box.append(head,meta,content);root.append(box);});}
+  async function loadManifest(s,container,button){if(!token)return;button.disabled=true;button.textContent='불러오는 중…';try{const m=await getJson(s.manifest);if(!m)throw new Error('백업 설명 파일을 찾을 수 없어.');container.innerHTML='';m.files.forEach((f)=>{const row=document.createElement('label');row.className='file';const cb=document.createElement('input');cb.type='checkbox';cb.checked=true;const name=document.createElement('span');name.className='fname';name.textContent=f.path;const size=document.createElement('span');size.className='fsize';size.textContent=bytes(f.size);row.append(cb,name,size);cb.dataset.path=f.path;container.append(row);});const restore=document.createElement('button');restore.className='btn primary full';restore.style.marginTop='9px';restore.textContent='체크한 파일 복구(다운로드)';restore.addEventListener('click',()=>restoreFiles(s,m,[...container.querySelectorAll('input:checked')].map(x=>x.dataset.path)));container.append(restore);container.dataset.loaded='1';}catch(e){container.textContent=`오류: ${e.message}`;}finally{button.disabled=false;button.textContent='파일 목록 불러오기';}}
+  async function restoreFiles(s,manifest,paths){if(!paths.length){showToast('복구할 파일을 체크해 줘.');return;}setBusy(true);let done=0;try{for(const path of paths){progress(done,paths.length,`복구 파일 받는 중 ${done+1}/${paths.length}`);const blob=await requestRaw(`contents/${enc(`snapshots/${s.id}/${path}`)}?ref=${encodeURIComponent(repoInfo().branch)}`);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=path.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);done++;}setOperation(`${done}개 파일의 다운로드를 요청했어. 브라우저 다운로드 알림을 확인해 줘.`,'good');}catch(e){setOperation(`복구 중 오류: ${e.message}`,'bad');}finally{endProgress();setBusy(false);}}
+  $('connectBtn').addEventListener('click',connect);
+  $('fileInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
+  $('folderInput').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
+  $('clearFilesBtn').addEventListener('click',()=>{selectedFiles=[];renderFiles();});
+  $('sortFilesBtn').addEventListener('click',()=>{selectedFiles.sort((a,b)=>filePath(a).localeCompare(filePath(b),'ko'));renderFiles();});
+  $('fullBackupBtn').addEventListener('click',()=>uploadFiles(selectedFiles,'full'));
+  $('selectedBackupBtn').addEventListener('click',()=>uploadFiles(getCheckedFiles(),'selected'));
+  $('syncBtn').addEventListener('click',syncFiles);
+  $('refreshBtn').addEventListener('click',async()=>{if(busy)return;setBusy(true);try{await loadSnapshots();setOperation(`백업 목록을 불러왔어. ${snapshots.length}개 백업이 있어.`,'good');}catch(e){setOperation(e.message,'bad');}finally{setBusy(false);}});
+  restoreConfig();renderFiles();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+})();
+</script>
+</body>
+</html>

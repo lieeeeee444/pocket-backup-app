@@ -1,0 +1,11 @@
+{
+  "name": "포켓 백업",
+  "short_name": "포켓 백업",
+  "description": "휴대폰 파일을 GitHub 비공개 저장소에 백업하고 복구하는 개인용 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1420",
+  "theme_color": "#101827",
+  "lang": "ko-KR"
+}
